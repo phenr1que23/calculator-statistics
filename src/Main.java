@@ -14,29 +14,55 @@ public class Main {
         System.out.println("2 - Median Calculator");
         System.out.println("3 - Mode Calculator");
         System.out.println("4 - Exit Code");
+        int choice;
 
-        int choice = sc.nextInt();
+        try{
+            String inputChoice = sc.nextLine();
+            choice = Integer.parseInt(inputChoice);
+        }catch (NumberFormatException e){
+            System.out.println("Insert a valid value.");
+            return true;
+        }
 
         if(choice == 1){
             System.out.println("Insert the values (separate with space): ");
-            sc.nextLine();
             String values = sc.nextLine();
             String[] valuesList = values.split(" ");
-            System.out.printf("Mean: %.2f%n", Calculator.meanCalculator(convertValuesToDouble(valuesList)));
+            ArrayList<Double> doubleValues;
+            try {
+                doubleValues = toDouble(valuesList);
+            }catch (NumberFormatException e){
+                System.out.println("Insert a valid value.");
+                return true;
+            }
+
+            System.out.printf("Mean: %.2f%n", Calculator.meanCalculator(doubleValues));
         }
         else if(choice == 2){
             System.out.println("Insert the values (separate with space): ");
-            sc.nextLine();
             String values = sc.nextLine();
             String[] valuesList = values.split(" ");
-            System.out.printf("Median: %.2f%n", Calculator.medianCalculator(convertValuesToDouble(valuesList)));
+            ArrayList<Double> doubleValues;
+            try {
+                doubleValues = toDouble(valuesList);
+            }catch (NumberFormatException e){
+                System.out.println("Insert a valid value.");
+                return true;
+            }
+            System.out.printf("Median: %.2f%n", Calculator.medianCalculator(doubleValues));
         }
         else if(choice == 3){
             System.out.println("Insert the values (separate with space): ");
-            sc.nextLine();
             String values = sc.nextLine();
             String[] valuesList = values.split(" ");
-            ArrayList<Double> result = Calculator.modeCalculator(convertValuesToDouble(valuesList));
+            ArrayList<Double> doubleValues;
+            try {
+                doubleValues = toDouble(valuesList);
+            }catch (NumberFormatException e){
+                System.out.println("Insert a valid value.");
+                return true;
+            }
+            ArrayList<Double> result = Calculator.modeCalculator(doubleValues);
             if(result == null){
                 System.out.println("Mode doesn't exist.");
             }
@@ -52,13 +78,13 @@ public class Main {
             System.out.println("Invalid option.");
         }
         System.out.println("\nDo you want to exit? (y/n)");
-        String exitChoice = sc.next().trim().toLowerCase();
+        String exitChoice = sc.nextLine().trim().toLowerCase();
 
         return !exitChoice.equals("y");
     }
 
-    private static ArrayList<Double> convertValuesToDouble(String[] valuesList){
-        ArrayList<Double> dblValuesList = new ArrayList<Double>();
+    private static ArrayList<Double> toDouble(String[] valuesList){
+        ArrayList<Double> dblValuesList = new ArrayList<>();
         for(int i = 0; i < valuesList.length; i++){
             dblValuesList.add(Double.parseDouble(valuesList[i]));
         }
