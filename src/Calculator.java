@@ -4,9 +4,6 @@ import java.util.List;
 
 public class Calculator {
 
-    public Calculator(){
-    }
-
     public static double meanCalculator(ArrayList<Double> dblValues){
         double sumValues = 0;
         for(int i = 0; i < dblValues.size(); i++){
@@ -54,5 +51,26 @@ public class Calculator {
             }
         }
         return results;
+    }
+
+    public static double populationalVarianceCalculator(double mean, ArrayList<Double> dblValues){
+        double sumValues = 0;
+        for(int i = 0; i < dblValues.size(); i++) {
+            double diff = dblValues.get(i) - mean;
+            sumValues += diff * diff;
+        }
+        return sumValues / dblValues.size();
+    }
+    public static double sampleVarianceCalculator(double mean, ArrayList<Double> dblValues){
+        double sumValues = 0;
+        for(int i = 0; i < dblValues.size(); i++) {
+            double diff = dblValues.get(i) - mean;
+            sumValues += diff * diff;
+        }
+        return sumValues / (dblValues.size() - 1);
+    }
+
+    public static double sampleStandardDeviationCalculator(double sampleVariance){
+        return Math.sqrt(sampleVariance);
     }
 }

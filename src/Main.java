@@ -37,6 +37,9 @@ public class Main {
             }
 
             System.out.printf("Mean: %.2f%n", Calculator.meanCalculator(doubleValues));
+            System.out.printf("Populational Variance: %.2f%n", Calculator.populationalVarianceCalculator(Calculator.meanCalculator(doubleValues), doubleValues));
+            System.out.printf("Sample Variance: %.2f%n", Calculator.sampleVarianceCalculator(Calculator.meanCalculator(doubleValues), doubleValues));
+            System.out.printf("Standard Deviation: %.2f%n", Calculator.sampleStandardDeviationCalculator(Calculator.sampleVarianceCalculator(Calculator.meanCalculator(doubleValues), doubleValues)));
         }
         else if(choice == 2){
             System.out.println("Insert the values (separate with space): ");
